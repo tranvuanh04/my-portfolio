@@ -1,0 +1,51 @@
+/* =====================================================
+   Project Card Styles
+   ===================================================== */
+
+/* --- Tone / background variants --- */
+.project-sage  { background: oklch(0.78 0.055 145); }
+.project-blue  { background: oklch(0.78 0.08  240); }
+.project-coral { background: oklch(0.82 0.095  42); }
+
+
+/* --- Browser window mockup --- */
+.project-window {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid oklch(0.19 0.025 255 / 35%);
+  background: oklch(0.985 0.008 90 / 88%);
+  box-shadow: 6px 8px 0 oklch(0.19 0.025 255 / 12%);
+  backdrop-filter: blur(10px);
+}
+
+/* --- Toolbar strip --- */
+.project-bar {
+  height: 18px;
+  border-bottom: 1px solid oklch(0.19 0.025 255 / 25%);
+  background: oklch(0.19 0.025 255 / 8%);
+}
+
+/* --- Fake code lines --- */
+.project-lines {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 43px;
+  height: 62px;
+  background: repeating-linear-gradient(
+    to bottom,
+    oklch(0.19 0.025 255 / 20%) 0 5px,
+    transparent 5px 18px
+  );
+}
+
+/* --- Accent dot --- */
+.project-dot {
+  position: absolute;
+  right: 22px;
+  top: 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+}

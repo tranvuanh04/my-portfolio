@@ -1,65 +1,16 @@
+/* =====================================================
+   Global Stylesheet — entry point
+   ===================================================== */
+
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --font-sans: var(--font-noto-sans), sans-serif;
-  --font-serif: var(--font-noto-serif), serif;
-  --font-mono: ui-monospace, monospace;
-}
-
-:root {
-  color-scheme: light;
-  --background: oklch(0.97 0.012 90);
-  --foreground: oklch(0.19 0.025 255);
-  --card: oklch(0.985 0.008 90);
-  --card-foreground: oklch(0.19 0.025 255);
-  --primary: oklch(0.19 0.025 255);
-  --primary-foreground: oklch(0.97 0.012 90);
-  --secondary: oklch(0.75 0.14 82);
-  --secondary-foreground: oklch(0.19 0.025 255);
-  --muted: oklch(0.925 0.018 90);
-  --muted-foreground: oklch(0.48 0.025 255);
-  --accent: oklch(0.78 0.18 125);
-  --border: oklch(0.19 0.025 255 / 18%);
-  --ring: oklch(0.55 0.14 125);
-  --radius: 0.25rem;
-}
-
-* { @apply border-border outline-ring/50; }
-html { scroll-behavior: smooth; background: var(--background); overflow-x: hidden; }
-body {
-  @apply bg-background text-foreground font-sans;
-  background-image: linear-gradient(oklch(0.19 0.025 255 / 0.045) 1px, transparent 1px), linear-gradient(90deg, oklch(0.19 0.025 255 / 0.045) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-::selection { background: var(--accent); color: var(--secondary-foreground); }
-.hero-kicker { letter-spacing: .28em; }
-.hero-rule { background: linear-gradient(90deg, var(--accent), transparent); }
-.project-window { backdrop-filter: blur(10px); }
-.project-art { filter: saturate(.88); }
-
-.project-sage { background: oklch(0.78 0.055 145); }
-.project-blue { background: oklch(0.78 0.08 240); }
-.project-coral { background: oklch(0.82 0.095 42); }
-.project-art { position: absolute; inset: 22% 8% auto 28%; transform: rotate(-8deg); transition: transform .5s ease; }
-.group:hover .project-art { transform: rotate(-3deg) translateY(-8px); }
-.project-window { position: relative; height: 150px; border: 1px solid oklch(0.19 0.025 255 / 35%); background: oklch(0.985 0.008 90 / 88%); box-shadow: 12px 14px 0 oklch(0.19 0.025 255 / 12%); }
-.project-bar { height: 18px; border-bottom: 1px solid oklch(0.19 0.025 255 / 25%); background: oklch(0.19 0.025 255 / 8%); }
-.project-lines { position: absolute; left: 14px; right: 14px; top: 43px; height: 62px; background: repeating-linear-gradient(to bottom, oklch(0.19 0.025 255 / 20%) 0 5px, transparent 5px 18px); }
-.project-dot { position: absolute; right: 22px; top: 42px; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); }
+/* --- Partials --- */
+@import './styles/variables.css';
+@import './styles/base.css';
+@import './styles/hero.css';
+@import './styles/projects.css';
+@import './styles/responsive.css';

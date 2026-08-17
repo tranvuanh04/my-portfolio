@@ -1,0 +1,11 @@
+/* =====================================================
+   Hero Section Utilities
+   ===================================================== */
+
+.hero-kicker {
+  letter-spacing: 0.28em;
+}
+
+.hero-rule {
+  background: linear-gradient(90deg, var(--accent), transparent);
+}

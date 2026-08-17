@@ -5,9 +5,9 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Check,
+  ContactRound,
   Copy,
   GitBranch,
-  ContactRound,
   Mail,
   Menu,
   MoveUpRight,
@@ -15,6 +15,9 @@ import {
   X,
 } from 'lucide-react'
 
+/* ─────────────────────────────────────────────
+   Types
+───────────────────────────────────────────── */
 interface Project {
   title: string
   type: string
@@ -29,6 +32,9 @@ interface Project {
   github?: string
 }
 
+/* ─────────────────────────────────────────────
+   Data
+───────────────────────────────────────────── */
 const projects: Project[] = [
   {
     title: 'HomeNest Technology',
@@ -71,20 +77,34 @@ const projects: Project[] = [
   },
 ]
 
-const filters = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'WordPress', 'PHP']
+const filters = [
+  'React',
+  'Next.js',
+  'TypeScript',
+  'Tailwind CSS',
+  'WordPress',
+  'PHP',
+]
 
+/* ─────────────────────────────────────────────
+   Component
+───────────────────────────────────────────── */
 export default function Page() {
   const [language, setLanguage] = useState<'vi' | 'en'>('vi')
   const [activeFilter, setActiveFilter] = useState('all')
   const [menuOpen, setMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+
   const isEnglish = language === 'en'
+
   const text = {
     projects: isEnglish ? 'Projects' : 'Dự án',
     about: isEnglish ? 'About me' : 'Về tôi',
     contact: isEnglish ? 'Contact' : 'Liên hệ',
     hello: isEnglish ? 'Say hello' : 'Mở lời chào',
-    available: isEnglish ? 'Available for new projects' : 'Có thể bắt đầu dự án mới',
+    available: isEnglish
+      ? 'Available for new projects'
+      : 'Có thể bắt đầu dự án mới',
     heroTitle: isEnglish ? (
       <>
         I turn ideas
@@ -99,7 +119,7 @@ export default function Page() {
       </>
     ),
     heroDescription: isEnglish
-      ? 'Hi, I’m Minh — a Full-stack Developer focused on building digital products that are beautiful, fast, and meaningful.'
+      ? "Hi, I\u2019m Minh \u2014 a Full-stack Developer focused on building digital products that are beautiful, fast, and meaningful."
       : 'Xin chào, tôi là Vũ Anh — Full-stack Developer tập trung xây dựng những sản phẩm số vừa đẹp, vừa nhanh, vừa có tác động thật.',
     viewProjects: isEnglish ? 'View selected work' : 'Xem các dự án',
     copyEmail: isEnglish ? 'Copy email' : 'Copy email',
@@ -109,7 +129,9 @@ export default function Page() {
     intro: isEnglish
       ? 'I work with teams who want to make something memorable on the internet.'
       : 'Đồng hành cùng những team muốn làm điều gì đó đáng nhớ trên internet.',
-    selectedWork: isEnglish ? 'Selected work / 2025—2026' : 'Selected work / 2025—2026',
+    selectedWork: isEnglish
+      ? 'Selected work / 2025—2026'
+      : 'Selected work / 2025—2026',
     workTitle: isEnglish ? 'A few highlights.' : 'Một vài dấu ấn.',
     all: isEnglish ? 'All' : 'Tất cả',
     visitWebsite: isEnglish ? 'Visit Website' : 'Xem Website',
@@ -117,21 +139,19 @@ export default function Page() {
     toolkit: isEnglish ? 'The toolkit' : 'The toolkit',
     toolkitTitle: isEnglish ? (
       <>
-        Work
-        <br />
-        <em>with intent.</em>
+        Work <em>with intent.</em>
       </>
     ) : (
       <>
-        Làm việc
-        <br />
-        <em>có chủ đích.</em>
+        Làm việc <em>có chủ đích.</em>
       </>
     ),
-    contactKicker: isEnglish ? 'Have a good one in mind?' : 'Have a good one in mind?',
+    contactKicker: isEnglish
+      ? 'Have a good one in mind?'
+      : 'Have a good one in mind?',
     contactTitle: isEnglish ? (
       <>
-        Let’s create
+        Let's create
         <br />
         <em>something good.</em>
       </>
@@ -148,7 +168,7 @@ export default function Page() {
     () =>
       activeFilter === 'all'
         ? projects
-        : projects.filter((project) => project.stack.includes(activeFilter)),
+        : projects.filter((p) => p.stack.includes(activeFilter)),
     [activeFilter],
   )
 
@@ -158,11 +178,29 @@ export default function Page() {
     window.setTimeout(() => setCopied(false), 1800)
   }
 
+  /* ── Language toggle pill class helper ── */
+  const langBtnClass = (active: boolean) =>
+    `rounded-full px-2 py-1 ${active
+      ? 'bg-primary text-primary-foreground'
+      : 'text-muted-foreground'
+    }`
+
+  /* ── Filter button class helper ── */
+  const filterBtnClass = (value: string) =>
+    `rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeFilter === value
+      ? 'border-primary bg-primary text-primary-foreground'
+      : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
+    }`
+
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
-      {/* Header */}
+
+      {/* ── Header ────────────────────────────────── */}
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
-        <a href="#top" className="font-mono text-sm font-bold tracking-tight text-primary">
+        <a
+          href="#top"
+          className="font-mono text-sm font-bold tracking-tight text-primary"
+        >
           TVA<span className="text-accent">.</span>
         </a>
 
@@ -180,18 +218,10 @@ export default function Page() {
 
         <div className="hidden items-center gap-5 md:flex">
           <div className="flex items-center gap-1 rounded-full border border-border p-1 font-mono text-[10px]">
-            <button
-              onClick={() => setLanguage('vi')}
-              className={`rounded-full px-2 py-1 ${!isEnglish ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
-                }`}
-            >
+            <button onClick={() => setLanguage('vi')} className={langBtnClass(!isEnglish)}>
               VI
             </button>
-            <button
-              onClick={() => setLanguage('en')}
-              className={`rounded-full px-2 py-1 ${isEnglish ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
-                }`}
-            >
+            <button onClick={() => setLanguage('en')} className={langBtnClass(isEnglish)}>
               EN
             </button>
           </div>
@@ -212,32 +242,36 @@ export default function Page() {
         </button>
       </header>
 
-      {/* Mobile Menu */}
+      {/* ── Mobile Menu ───────────────────────────── */}
       {menuOpen && (
         <nav className="flex flex-col gap-5 border-y border-border px-5 py-6 text-sm font-semibold md:hidden">
-          <a href="#work" onClick={() => setMenuOpen(false)}>
-            Dự án
-          </a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            Về tôi
-          </a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            Liên hệ
-          </a>
+          <a href="#work" onClick={() => setMenuOpen(false)}>Dự án</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>Về tôi</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Liên hệ</a>
+          <div className="flex items-center gap-1 rounded-full border border-border p-1 font-mono text-[10px] w-fit">
+            <button onClick={() => setLanguage('vi')} className={langBtnClass(!isEnglish)}>VI</button>
+            <button onClick={() => setLanguage('en')} className={langBtnClass(isEnglish)}>EN</button>
+          </div>
         </nav>
       )}
 
-      {/* Hero Section */}
+      {/* ── Hero ──────────────────────────────────── */}
       <section
         id="top"
-        className="mx-auto grid w-full min-w-0 max-w-7xl gap-12 overflow-hidden px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-end lg:px-12 lg:pb-28 lg:pt-28"
+        className="
+          mx-auto grid w-full min-w-0 max-w-7xl gap-12 overflow-hidden
+          px-5 pb-20 pt-16
+          sm:px-8
+          lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]
+          lg:items-end lg:px-12 lg:pb-28 lg:pt-28
+        "
       >
         <div className="min-w-0">
           <div className="hero-kicker mb-8 flex items-center gap-3 text-xs font-bold uppercase text-muted-foreground">
             <span className="size-2 animate-pulse rounded-full bg-accent shadow-[0_0_18px_var(--accent)]" />{' '}
             {text.available}
           </div>
-          <h1 className="max-w-4xl text-balance font-serif text-[clamp(3.5rem,9vw,8.4rem)] leading-[.88] tracking-[-.07em] text-primary">
+          <h1 className="max-w-4xl text-balance font-serif text-[clamp(3.5rem,9vw,8.4rem)] leading-[1.25] tracking-[-.07em] text-primary">
             {text.heroTitle}
           </h1>
           <p className="mt-9 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
@@ -250,8 +284,12 @@ export default function Page() {
             <p className="font-mono text-xs uppercase tracking-[.2em] text-muted-foreground">
               {text.basedIn}
             </p>
-            <p className="mt-2 text-2xl font-semibold text-primary">{text.location}</p>
-            <p className="mt-10 max-w-xs text-sm leading-6 text-muted-foreground">{text.intro}</p>
+            <p className="mt-2 text-2xl font-semibold text-primary">
+              {text.location}
+            </p>
+            <p className="mt-10 max-w-xs text-sm leading-6 text-muted-foreground">
+              {text.intro}
+            </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#work"
@@ -263,7 +301,10 @@ export default function Page() {
                 onClick={copyEmail}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold transition-colors hover:bg-muted"
               >
-                {copied ? <Check className="size-4 text-accent" /> : <Copy className="size-4" />}
+                {copied
+                  ? <Check className="size-4 text-accent" />
+                  : <Copy className="size-4" />
+                }
                 {copied ? text.copied : text.copyEmail}
               </button>
             </div>
@@ -272,7 +313,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Stats Counter Section */}
+      {/* ── Stats ─────────────────────────────────── */}
       <section className="border-y border-primary bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-primary-foreground/20 sm:grid-cols-4">
           <div className="p-6 sm:p-8">
@@ -284,7 +325,7 @@ export default function Page() {
           <div className="p-6 sm:p-8">
             <p className="font-serif text-4xl sm:text-5xl">9</p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-primary-foreground/60">
-              Dự án đã ship
+              Dự án đã thực hiện
             </p>
           </div>
           <div className="p-6 sm:p-8">
@@ -302,14 +343,14 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Work / Projects Section */}
+      {/* ── Work / Projects ───────────────────────── */}
       <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">
               {text.selectedWork}
             </p>
-            <h2 className="mt-4 font-serif text-5xl tracking-[-.05em] text-primary sm:text-7xl">
+            <h2 className="mt-4 font-serif text-5xl leading-[1.25em] tracking-[-.05em] text-primary sm:text-7xl">
               {text.workTitle}
             </h2>
           </div>
@@ -317,15 +358,12 @@ export default function Page() {
           <div className="flex flex-wrap gap-2">
             {[
               ['all', text.all],
-              ...filters.map((filter) => [filter, filter] as const),
+              ...filters.map((f) => [f, f] as const),
             ].map(([value, label]) => (
               <button
                 key={value}
                 onClick={() => setActiveFilter(value)}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${activeFilter === value
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
-                  }`}
+                className={filterBtnClass(value)}
               >
                 {label}
               </button>
@@ -339,27 +377,20 @@ export default function Page() {
               key={project.title}
               className="group grid overflow-hidden border border-border bg-card lg:grid-cols-[.95fr_1.05fr]"
             >
-              <div
-                className={`relative flex min-h-72 flex-col justify-between overflow-hidden p-6 sm:min-h-96 sm:p-8 ${project.tone}`}
-              >
-                <div className="flex items-start justify-between">
+              {/* Left — art panel */}
+              <div className={`flex flex-col overflow-hidden ${project.tone}`}>
+                {/* Header row: type badge + number */}
+                <div className="flex items-start justify-between p-6 pb-0 sm:p-8 sm:pb-0">
                   <span className="rounded-full border border-primary/20 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-primary/70">
                     {project.type}
                   </span>
-                  <span className="font-mono text-xs text-primary/50">{project.number}</span>
+                  <span className="font-mono text-xs text-primary/50">
+                    {project.number}
+                  </span>
                 </div>
 
-                <div className="relative z-10">
-                  <h3 className="font-serif text-5xl tracking-[-.06em] text-primary sm:text-6xl">
-                    {project.title}
-                  </h3>
-                  {/* <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                    Xem case study{' '}
-                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                  </div> */}
-                </div>
-
-                <div className="project-art" aria-hidden="true">
+                {/* Browser mockup image — above title, no overlap */}
+                <div className="px-6 pt-4 sm:px-8" aria-hidden="true">
                   <div className="project-window flex flex-col overflow-hidden">
                     {project.image ? (
                       <>
@@ -383,10 +414,20 @@ export default function Page() {
                     )}
                   </div>
                 </div>
+
+                {/* Title — always below image, never overlapping */}
+                <div className="p-6 pt-5 sm:p-8 sm:pt-6">
+                  <h3 className="font-serif text-[26px] leading-tight tracking-[-.04em] text-primary sm:text-4xl lg:text-5xl">
+                    {project.title}
+                  </h3>
+                </div>
               </div>
 
+              {/* Right — info panel */}
               <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
-                <p className="max-w-xl text-lg leading-8 text-primary">{project.description}</p>
+                <p className="max-w-xl text-sm leading-7 text-primary sm:text-lg sm:leading-8">
+                  {project.description}
+                </p>
                 <dl className="grid gap-5 border-t border-border pt-6 sm:grid-cols-2">
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -441,14 +482,14 @@ export default function Page() {
         </div>
       </section>
 
-      {/* About Section */}
+      {/* ── About ─────────────────────────────────── */}
       <section id="about" className="border-t border-border bg-muted">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:px-12 lg:py-28">
           <div>
             <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">
               {text.toolkit}
             </p>
-            <h2 className="mt-4 font-serif text-5xl tracking-[-.05em] text-primary sm:text-6xl">
+            <h2 className="mt-4 font-serif text-[30px] tracking-[-.04em] text-primary sm:text-4xl lg:text-5xl">
               {text.toolkitTitle}
             </h2>
           </div>
@@ -472,20 +513,20 @@ export default function Page() {
             <div className="sm:col-span-2">
               <p className="border-t border-border pt-6 text-sm leading-7 text-muted-foreground">
                 Tôi tin code tốt không chỉ là code chạy được. Nó cần tạo ra trải nghiệm khiến người
-                dùng muốn quay lại — và giúp team đi nhanh hơn sau mỗi lần release.
+                dùng muốn quay lại và giúp team đi nhanh hơn sau mỗi lần release.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* ── Contact ───────────────────────────────── */}
       <section id="contact" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-32">
         <div className="border-t-2 border-primary pt-8">
           <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">
             {text.contactKicker}
           </p>
-          <h2 className="mt-6 max-w-4xl font-serif text-[clamp(3.25rem,8vw,7.5rem)] leading-[1.02] tracking-[-.055em] text-primary">
+          <h2 className="mt-6 max-w-4xl font-serif text-[clamp(3.25rem,8vw,7.5rem)] leading-[1.25em] tracking-[-.055em] text-primary">
             {text.contactTitle}
           </h2>
           <div className="mt-12 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
@@ -526,7 +567,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ── Footer ────────────────────────────────── */}
       <footer className="mx-auto flex max-w-7xl justify-between border-t border-border px-5 py-6 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:px-8 lg:px-12">
         <span>© 2026 Vũ Anh</span>
         <span>Built with care & caffeine</span>

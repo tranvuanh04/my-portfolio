@@ -7,6 +7,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Allow local network devices (e.g. phone on same Wi-Fi) to access dev server
+  allowedDevOrigins: ['192.168.1.73'],
 }
 
 export default nextConfig

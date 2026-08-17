@@ -1,0 +1,143 @@
+/* =====================================================
+   Responsive — Mobile Styles
+   Breakpoint reference:
+     xs  < 480px   (very small phones)
+     sm  < 640px   (phones, default mobile)
+     md  < 768px   (large phones / small tablets)
+   ===================================================== */
+
+/* ─── Header ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* ─── Hero Section ────────────────────────────────────── */
+@media (max-width: 640px) {
+
+  /* Shrink hero title on very small screens */
+  #top h1 {
+    font-size: clamp(2.75rem, 1vw, 3.5rem);
+    line-height: 1.25;
+  }
+
+  /* Stack hero side panel below the title block */
+  #top>div:last-child {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 1.5rem;
+    margin-top: 0;
+  }
+
+  /* Remove the accent vertical rule pseudo-element on mobile */
+  #top>div:last-child::before {
+    display: none;
+  }
+
+  /* CTA buttons full-width */
+  #top .flex.flex-wrap.items-center.gap-4 a,
+  #top .flex.flex-wrap.items-center.gap-4 button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─── Stats Bar ───────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* Switch to single column on tiny phones */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid>div {
+    padding: 1.25rem;
+  }
+
+  .stats-grid p:first-child {
+    font-size: 2.25rem;
+  }
+}
+
+/* ─── Project Cards ───────────────────────────────────── */
+@media (max-width: 640px) {
+
+  /* Project art overlay — scale down on small screens */
+  .project-art {
+    inset: 28% 4% auto 32%;
+  }
+
+  .project-window {
+    box-shadow: 8px 10px 0 oklch(0.19 0.025 255 / 10%);
+  }
+
+  /* Project title smaller on mobile */
+  article h3 {
+    font-size: 2.5rem;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* ─── About / Toolkit Section ─────────────────────────── */
+@media (max-width: 640px) {
+  #about .grid>div:last-child p {
+    font-size: 0.875rem;
+    line-height: 1.75;
+  }
+}
+
+/* ─── Contact Section ─────────────────────────────────── */
+@media (max-width: 640px) {
+  #contact h2 {
+    font-size: clamp(2.5rem, 12vw, 3.25rem);
+    line-height: 1.25;
+  }
+
+  /* Email link — break on small screens */
+  #contact a[href^="mailto"] {
+    font-size: 1rem;
+    word-break: break-all;
+  }
+
+  /* Social icons — spread evenly */
+  #contact .flex.gap-4 {
+    justify-content: center;
+  }
+}
+
+/* ─── Footer ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* ─── General mobile touch targets ───────────────────── */
+@media (max-width: 640px) {
+
+  /* Ensure tap targets are at least 44px tall */
+  button,
+  a {
+    min-height: 44px;
+  }
+
+  /* Remove hover effects that feel odd on touch */
+  @media (hover: none) {
+
+    a:hover,
+    button:hover {
+      background-color: revert;
+      color: revert;
+    }
+
+    .group:hover .project-art {
+      transform: rotate(-8deg);
+    }
+  }
+}

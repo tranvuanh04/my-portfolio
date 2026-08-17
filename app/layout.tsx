@@ -3,13 +3,20 @@ import type { Metadata, Viewport } from 'next'
 import { Noto_Sans, Noto_Serif } from 'next/font/google'
 import './globals.css'
 
-const notoSans = Noto_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-noto-sans' })
-const notoSerif = Noto_Serif({ subsets: ['latin', 'vietnamese'], variable: '--font-noto-serif' })
+const notoSans = Noto_Sans({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-noto-sans',
+})
+
+const notoSerif = Noto_Serif({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-noto-serif',
+})
 
 export const metadata: Metadata = {
   title: 'Vũ Anh — Full-stack Developer',
-  description: 'Portfolio của Vũ Anh, Full-stack Developer xây dựng những sản phẩm số đẹp, nhanh và có tác động thật.',
-  generator: 'v0.app',
+  description:
+    'Portfolio của Vũ Anh, Full-stack Developer xây dựng những sản phẩm số đẹp, nhanh và có tác động thật.',
   icons: {
     icon: [
       {
@@ -43,8 +50,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="vi" className="bg-background">
-      <body className={`${notoSans.variable} ${notoSerif.variable} antialiased`}>
+    <html
+      lang="vi"
+      className="bg-background"
+      suppressHydrationWarning
+    >
+      <body
+        className={`${notoSans.variable} ${notoSerif.variable} antialiased`}
+        suppressHydrationWarning
+      >
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
