@@ -193,7 +193,7 @@ export default function Page() {
     }`
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground">
+    <main className="overflow-hidden bg-background text-foreground">
 
       {/* ── Header ────────────────────────────────── */}
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
@@ -264,6 +264,7 @@ export default function Page() {
           sm:px-8
           lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]
           lg:items-end lg:px-12 lg:pb-28 lg:pt-28
+          max-h-screen
         "
       >
         <div className="min-w-0">
@@ -271,7 +272,7 @@ export default function Page() {
             <span className="size-2 animate-pulse rounded-full bg-accent shadow-[0_0_18px_var(--accent)]" />{' '}
             {text.available}
           </div>
-          <h1 className="max-w-4xl text-balance font-serif text-[clamp(3.5rem,9vw,8.4rem)] leading-[1.25] tracking-[-.07em] text-primary">
+          <h1 className="max-w-4xl text-balance font-serif text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.25] tracking-[-.07em] text-primary">
             {text.heroTitle}
           </h1>
           <p className="mt-9 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
@@ -526,7 +527,7 @@ export default function Page() {
           <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">
             {text.contactKicker}
           </p>
-          <h2 className="mt-6 max-w-4xl font-serif text-[clamp(3.25rem,8vw,7.5rem)] leading-[1.25em] tracking-[-.055em] text-primary">
+          <h2 className="mt-6 max-w-4xl font-serif text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.25em] tracking-[-.055em] text-primary">
             {text.contactTitle}
           </h2>
           <div className="mt-12 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
