@@ -319,7 +319,7 @@ export default function Page() {
       <section className="border-y border-primary bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-primary-foreground/20 sm:grid-cols-4">
           <div className="p-6 sm:p-8">
-            <p className="font-serif text-4xl sm:text-5xl">01+</p>
+            <p className="font-serif text-4xl sm:text-5xl">02+</p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-primary-foreground/60">
               Năm kinh nghiệm
             </p>
