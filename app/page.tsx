@@ -11,6 +11,7 @@ import {
   Mail,
   Menu,
   MoveUpRight,
+  Phone,
   Sparkles,
   X,
 } from 'lucide-react'
@@ -538,6 +539,13 @@ export default function Page() {
               vuanh011024@gmail.com
             </a>
             <div className="flex gap-4">
+              <a
+                href="tel:+84386740043"
+                aria-label="Phone"
+                className="rounded-full border border-border p-3 hover:bg-muted"
+              >
+                <Phone className="size-5" />
+              </a>
               <a
                 href="https://linkedin.com/in/vu-anh-tran"
                 target="_blank"
